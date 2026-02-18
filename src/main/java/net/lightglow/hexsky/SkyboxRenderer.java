@@ -3,27 +3,23 @@ package net.lightglow.hexsky;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
-import com.mojang.math.Matrix4f;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import org.lwjgl.opengl.GL11;
+import org.joml.Matrix4f;
 
 @Mod.EventBusSubscriber(modid = HexSky.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT
 )
 public class SkyboxRenderer {
     private static final ResourceLocation SKYBOX =
-            new ResourceLocation(HexSky.MODID, "textures/enviornment/hexsky.png");
+            ResourceLocation.fromNamespaceAndPath(HexSky.MODID, "textures/enviornment/hexsky.png");
     private static final ResourceLocation SKYBOX2 =
-            new ResourceLocation(HexSky.MODID, "textures/enviornment/hexsky2.png");
+            ResourceLocation.fromNamespaceAndPath(HexSky.MODID, "textures/enviornment/hexsky2.png");
 
     public static void renderInsideSky(PoseStack ms, ClientLevel level, float partialTicks) {
         RenderSystem.blendFuncSeparate(
@@ -68,8 +64,8 @@ public class SkyboxRenderer {
             rotation = -rotation;
         }
 
-        ms.mulPose(Vector3f.YP.rotationDegrees(rotation + offset));
-        ms.mulPose(Vector3f.ZP.rotationDegrees(yOffset));
+        ms.mulPose(Axis.YP.rotationDegrees(rotation + offset));
+        ms.mulPose(Axis.ZP.rotationDegrees(yOffset));
 
         Vec3 fog = level.getSkyColor(
                 Minecraft.getInstance().gameRenderer.getMainCamera().getPosition(),

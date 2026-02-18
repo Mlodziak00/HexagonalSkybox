@@ -62,11 +62,3 @@ mandatory=true
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="CLIENT"
-
-
-[[dependencies.${mod_id}]]
-modId="embeddium"
-mandatory=false
-versionRange="[0.3,)"
-ordering="NONE"
-side="CLIENT"

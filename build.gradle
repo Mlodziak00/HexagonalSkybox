@@ -83,8 +83,8 @@ dependencies {
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
-    compileOnly fg.deobf("vazkii.botania:Botania:1.19.2-440.2-FORGE")
-    runtimeOnly fg.deobf("vazkii.botania:Botania:1.19.2-440.2-FORGE")
+    compileOnly fg.deobf("vazkii.botania:Botania:1.20.1-450-FORGE")
+    runtimeOnly fg.deobf("vazkii.botania:Botania:1.20.1-450-FORGE")
 }
 
 tasks.named('processResources', ProcessResources).configure {
